@@ -21,13 +21,15 @@ app.config.suppress_callback_exceptions = True
 
 # Load data from csv
 def load_data():
-    # To do: Completar la función 
+    df = pd.read_csv("datos_energia.csv")
+    df["time"] = pd.to_datetime(df["time"])
+    df = df.set_index("time")
+    return df
     
 
 # Cargar datos
 data = load_data()
 
-# Graficar serie
 def plot_series(data, initial_date, proy):
     data_plot = data.loc[initial_date:]
     data_plot = data_plot[:-(120-proy)]
